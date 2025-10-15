@@ -1,9 +1,9 @@
-import {trackerDict,setTracker} from "../src/index.js";
 import plusIcon from "../media/svg/plus.svg";
 export function createProjectPage(project){
    let content=document.createElement("div");
    let id= project.dataset.id;
    content.setAttribute("id",`projectPage${id}`);
+   content.setAttribute("class","projectPage")
    //select project elements
    let projectName=document.querySelector(`#projectName${id}`);
    let title=document.createElement("div");
@@ -19,24 +19,16 @@ export function createProjectPage(project){
    //<---add task
    let addTaskInPage=document.createElement("div");
    addTaskInPage.setAttribute("id",`addTaskTextProject${id}`);
-   //img
-   let img=document.createElement("img");
-   img.src=plusIcon;
-   img.setAttribute("class","headicon");
-   addTaskInPage.appendChild(img);
+   addTaskInPage.setAttribute("class","taskButton");
    //text
    let addTaskTextInPage=document.createElement("div");
-   addTaskTextInPage.textContent="add Task";
+   addTaskTextInPage.textContent="+ add Task";
    addTaskTextInPage.setAttribute("id",`addTaskTextProject${id}`);
    addTaskInPage.appendChild(addTaskTextInPage);
    //event listener
    let todoDialog=document.querySelector("#todoDialog");
-   let select=document.querySelector("#selectTodo");
-   trackerDict[`project${id}`]=`taskContainerProject${id}`;
-   console.log(trackerDict);
    addTaskInPage.addEventListener("click",()=>{
-      select.value=title.textContent;
-      setTracker(`project${id}`);
+      select.value=`taskContainerProject${id}`;
       todoDialog.show();
    });
    content.appendChild(addTaskInPage);

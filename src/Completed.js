@@ -1,10 +1,12 @@
-import { setTracker } from "../src/index.js";
 import plusIcon from "../media/svg/plus.svg";
 export let mainContent=document.createElement("div");
 mainContent.setAttribute("id","completedPage");
+mainContent.setAttribute("class","projectPage");
+//title
 let title=document.createElement("div");
 title.textContent="Completed";
 title.setAttribute("id","pageTitle");
+title.setAttribute("class","pageTitle");
 mainContent.append(title);
 //tasks Container
 let taskContainer=document.createElement("div");
@@ -15,15 +17,11 @@ mainContent.appendChild(taskContainer);
 let addTaskInPage=document.createElement("div");
 addTaskInPage.setAttribute("id","addTaskTextCompleted");
 addTaskInPage.setAttribute("class","addTaskInPage");
-//img
-let img=document.createElement("img");
-img.src=plusIcon;
-img.setAttribute("class","headicon");
-addTaskInPage.appendChild(img);
+addTaskInPage.setAttribute("class","taskButton");
 //text
 let addTaskTextInPage=document.createElement("div");
 addTaskTextInPage.setAttribute("id","addTaskTextCompleted");
-addTaskTextInPage.textContent="add Task";
+addTaskTextInPage.textContent="+ add Task";
 addTaskInPage.appendChild(addTaskTextInPage);
 //event listener
 let todoDialog=document.querySelector("#todoDialog");
@@ -31,7 +29,6 @@ let select=document.querySelector("#selectTodo");
 let checkbox=document.querySelector("#checkboxTodo");
 addTaskInPage.addEventListener("click",()=>{
    select.value="completed";
-   setTracker("completed");
    checkbox.checked=true;
    todoDialog.show();
 });

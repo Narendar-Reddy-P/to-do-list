@@ -1,10 +1,3 @@
-let tracker;
-export function setTracker(val){
-   tracker=val;
-}
-function getTracker(){
-   return tracker;
-}
 export let trackerDict={};
 trackerDict["inbox"]="taskContainerInbox";
 trackerDict["today"]="taskContainerToday";
@@ -17,6 +10,7 @@ import { mainContent as completedPage } from "./Completed";
 import {mainContent as inboxPage} from "./Inbox";
 import { createProjectPage } from "./projectPage";
 import "./style.css";
+import { domToDo } from "./domCreation";
 
 //text:id
 //<-------mainContent-------->
@@ -70,6 +64,9 @@ function createProject(name){
    //selection in task
    let option= document.createElement("option");
    option.setAttribute("id",`option${projectId}`);
+   option.value=`taskContainerProject${projectId}`;
+   option.dataset.id=`taskContainerProject${projectId}`;
+   console.log(option);
    option.textContent=name;
    selectTodo.appendChild(option);
    //projectPage setup
@@ -159,12 +156,21 @@ cancelTodoDialog.addEventListener("click",(e)=>{
    e.preventDefault();
    todoDialog.close();
 });
+let checkboxTodo=document.querySelector("#selectTodo");
 let saveTodoDialog=document.querySelector("#saveTodoDialog");
 saveTodoDialog.addEventListener("click",(e)=>{
-   console.log(trackerDict[getTracker()]);
-   console.log(getTracker());
-   console.log(tracker);
    e.preventDefault();
+   console.log(checkboxTodo);
+   console.log(checkboxTodo.value);
+   let projectContainer=document.querySelector(`#${checkboxTodo.value}`);
+   let task=document.querySelector("#textTodo").value;
+   let description=document.querySelector("#descriptionTodo").value;
+   let priority=document.querySelector("#priorityTodo").value;
+   let checkbox=document.querySelector("#checkboxTodo").value;
+
+   console.log(`container: ${projectContainer},task: ${task},description: ${description},priority:${priority}, checkbox: ${checkbox}`);
+   projectContainer.appendChild(domToDo(task,description,priority,checkbox));
+
    todoDialog.close();
 });
 //DOM stuff
